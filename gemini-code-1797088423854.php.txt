@@ -1,0 +1,9 @@
+// app/Models/Layanan.php
+namespace App\Models;
+use Illuminate\Database\Eloquent\Model;
+
+class Layanan extends Model
+{
+    protected $fillable = ['kode_huruf', 'nama_layanan', 'loket_id'];
+    public function loket() { return $this->belongsTo(Loket::class); }
+}

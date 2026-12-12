@@ -1,0 +1,14 @@
+// app/Models/Antrian.php
+namespace App\Models;
+use Illuminate\Database\Eloquent\Model;
+
+class Antrian extends Model
+{
+    protected $fillable = [
+        'layanan_id', 'loket_id', 'user_id', 'nomor_antrian',
+        'tanggal', 'status', 'waktu_panggil', 'waktu_selesai'
+    ];
+    public function layanan() { return $this->belongsTo(Layanan::class); }
+    public function loket() { return $this->belongsTo(Loket::class); }
+    public function petugas() { return $this->belongsTo(User::class, 'user_id'); }
+}

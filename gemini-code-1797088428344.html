@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SiAntri - Ambil Nomor Antrian</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-dark bg-primary shadow-sm">
+    <div class="container">
+        <span class="navbar-brand fw-bold">SiAntri &mdash; Sistem Antrian Pelayanan</span>
+        <a href="{{ route('login') }}" class="btn btn-outline-light btn-sm">Login Petugas / Admin</a>
+    </div>
+</nav>
+
+<div class="container py-4">
+    <div class="row g-4">
+        <!-- Kolom Kiri: Ambil Nomor -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white fw-bold">1. Pilih Jenis Layanan</div>
+                <div class="card-body">
+                    @if(session('tiket'))
+                        <div class="alert alert-success text-center border-2">
+                            <p class="mb-1">Nomor Antrian Anda:</p>
+                            <h1 class="display-3 fw-bold text-primary">{{ session('tiket')->nomor_antrian }}</h1>
+                            <p class="mb-0">Silakan menuju <strong>{{ session('tiket')->loket->nama_loket }}</strong> saat dipanggil.</p>
+                        </div>
+                    @endif
+
+                    <div class="d-grid gap-3">
+                        @foreach($layanans as $layanan)
+                        <form action="{{ route('antrian.store') }}" method="POST">
+                            @csrf
+                            <input type="hidden" name="layanan_id" value="{{ $layanan->id }}">
+                            <button type="submit" class="btn btn-primary btn-lg w-100 text-start d-flex justify-content-between align-items-center p-3">
+                                <div>
+                                    <div class="fw-bold">{{ $layanan->nama_layanan }}</div>
+                                    <small class="text-white-50">Tujuan: {{ $layanan->loket->nama_loket }}</small>
+                                </div>
+                                <span class="badge bg-white text-primary fs-5">Kode {{ $layanan->kode_huruf }}</span>
+                            </button>
+                        </form>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kolom Kanan: Monitor Panggilan -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-dark text-white fw-bold">2. Layar Panggilan Antrian Saat Ini</div>
+                <div class="card-body">
+                    @forelse($antrianAktif as $aktif)
+                        <div class="p-3 mb-2 border rounded bg-white d-flex justify-content-between align-items-center">
+                            <div>
+                                <span class="text-muted small">{{ $aktif->layanan->nama_layanan }}</span>
+                                <h2 class="fw-bold text-danger mb-0">{{ $aktif->nomor_antrian }}</h2>
+                            </div>
+                            <span class="badge bg-success fs-6 px-3 py-2">{{ $aktif->loket->nama_loket }}</span>
+                        </div>
+                    @empty
+                        <p class="text-muted text-center my-4">Belum ada nomor antrian yang sedang dipanggil.</p>
+                    @endforelse
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
